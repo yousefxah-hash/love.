@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سنة 2027 معاكي ياروفا ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 55%, #060913 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 14px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    canvas#snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .top-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fde68a, #fbcfe8, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .top-msg {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #f8fafc;
+      margin-bottom: 18px;
+    }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .t-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+    .t-box span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fda4af;
+    }
+    .t-box small {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+    .shimmer-box {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(253, 164, 175, 0.4);
+    }
+    .shimmer-text {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.55;
+      background: linear-gradient(90deg, #fff 0%, #fda4af 25%, #fde047 50%, #fda4af 75%, #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 2.8s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(253, 164, 175, 0.55));
+    }
+    .shimmer-text-sm {
+      font-size: 1.45rem;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+    .pass-card {
+      padding: 26px 18px;
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    .pass-head {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffe4e6;
+      margin-bottom: 6px;
+    }
+    .pass-sub {
+      font-size: 0.95rem;
+      color: #fda4af;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .pins {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      margin-bottom: 16px;
+    }
+    .pins input {
+      width: 50px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.6);
+      color: #fff;
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .pins input:focus {
+      border-color: #fb7185;
+      transform: scale(1.05);
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e11d48, #fb7185);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+    }
+    .btn:active { transform: scale(0.98); }
+    .err {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #fda4af;
+    }
+    .wishes-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+    .wishes-sub {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wish-item {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .wish-item.active {
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.35), rgba(245, 158, 11, 0.25));
+      border-color: #fda4af;
+      box-shadow: 0 0 15px rgba(251, 113, 133, 0.3);
+    }
+    .wish-reply {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #fde68a;
+      min-height: 22px;
+      font-weight: 600;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      background: rgba(2, 6, 23, 0.78);
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .modal.show { display: grid; }
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #1e293b, #0f172a);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .modal-box h2 {
+      color: #fda4af;
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+    .modal-box p {
+      color: #fff1f2;
+      line-height: 1.85;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      font-size: 1.4rem;
+      animation: floatUp 1.6s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-130px) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main class="container">
+    <!-- 1. الترحيب والعد التنازلي 2027 -->
+    <section class="card">
+      <h1 class="top-title">✨ سنة 2027 معاكي ياروفا 🎄</h1>
+      <p class="top-msg">شكرا على كل الايام الى اتكلمنا فيها سنه 2026 وانا فرحان اوى انى هدخل سنه 2027 معاكي ياروفا ❤️</p>
+      <div class="timer">
+        <div class="t-box"><span id="d">00</span><small>يوم</small></div>
+        <div class="t-box"><span id="h">00</span><small>ساعة</small></div>
+        <div class="t-box"><span id="m">00</span><small>دقيقة</small></div>
+        <div class="t-box"><span id="s">00</span><small>ثانية</small></div>
+      </div>
+    </section>
+
+    <!-- 2. المستطيل الأوسط اللامع -->
+    <section class="card shimmer-box">
+      <div class="shimmer-text">بحبك اوى اوى اوى اوى ياروفا حبيبت قلبي ❤️</div>
+    </section>
+
+    <!-- 3. مستطيل الباسورد الكبير -->
+    <section class="card pass-card">
+      <div class="pass-head">في رسالة ليكي ياقلبي❤️</div>
+      <div class="pass-sub">بحبك ياروفا ❤️</div>
+      <div class="pins" id="pins">
+        <input type="tel" maxlength="1" inputmode="numeric" aria-label="الرقم الأول" />
+        <input type="tel" maxlength="1" inputmode="numeric" aria-label="الرقم الثاني" />
+        <input type="tel" maxlength="1" inputmode="numeric" aria-label="الرقم الثالث" />
+        <input type="tel" maxlength="1" inputmode="numeric" aria-label="الرقم الرابع" />
+      </div>
+      <button class="btn" id="unlockBtn" type="button">افتحي الرسالة ✨</button>
+      <div class="err" id="err"></div>
+    </section>
+
+    <!-- 4. المستطيل الرابع اللامع -->
+    <section class="card shimmer-box">
+      <div class="shimmer-text shimmer-text-sm">انتى نور عيني❤️</div>
+    </section>
+
+    <!-- 5. مستطيل أمنيات 2027 -->
+    <section class="card">
+      <div class="wishes-title">اختاري أمنياتك لسنة 2027 ياقلبي 🌟</div>
+      <div class="wishes-sub">اضغطي على الأمنيات اللي نفسك نحققها سوا</div>
+      <div class="wish-list" id="wishList">
+        <button type="button" class="wish-item"><span>1. نفضل مع بعض طول العمر ❤️</span><span>🤍</span></button>
+        <button type="button" class="wish-item"><span>2. نحقق كل اللي عاوزينه سوا ✨</span><span>🤍</span></button>
+        <button type="button" class="wish-item"><span>3. نخرج ونسافر ونعمل ذكريات حلوة ✈️</span><span>🤍</span></button>
+        <button type="button" class="wish-item"><span>4. تفضل ضحكتك منورة حياتي دايماً 😊</span><span>🤍</span></button>
+        <button type="button" class="wish-item"><span>5. تبقى 2027 أحلى سنة في عمرنا سوا 💍</span><span>🤍</span></button>
+      </div>
+      <div class="wish-reply" id="wishReply"></div>
+    </section>
+  </main>
+
+  <!-- نافذة رسالة الحب -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h2>رسالتي ليكي ياروفا ❤️</h2>
+      <p>
+        أحلى حاجة حصلتلي في 2026 إنك كنتي معايا في كل تفاصيل يومي.
+        مش قادر أوصفلك قد إيه أنا فرحان ومبسوط إني هبدأ 2027 وإنتي جنبي،
+        ويا رب تفضلي نور عيني وضحكتي طول العمر. بحبك أوي ياروفا ❤️
+      </p>
+      <button class="btn" id="closeModal" type="button">بحبك ❤️</button>
+    </div>
+  </div>
+
+  <!-- مشغل الأغنية المخفي -->
+  <audio id="bgm" preload="auto" loop src="Ruth%20B.%20-%20Dandelions%20(Audio)(MP3_160K).mp3"></audio>
+
+  <script>
+    const audio = document.getElementById("bgm");
+    const START_AT = 50;
+    let audioReady = false;
+    let fallbackStarted = false;
+
+    function spawnHearts(x, y) {
+      const icons = ["❤️", "💖", "✨", "💕"];
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement("div");
+        el.className = "heart-pop";
+        el.textContent = icons[i % icons.length];
+        el.style.left = (x + (Math.random() * 80 - 40)) + "px";
+        el.style.top = (y + (Math.random() * 30 - 15)) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    function startFallbackMelody() {
+      if (fallbackStarted) return;
+      fallbackStarted = true;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+        let step = 0;
+        setInterval(() => {
+          if (audioReady) return;
+          if (ctx.state === "suspended") ctx.resume();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.03, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 1.15);
+          step++;
+        }, 950);
+      } catch (_) {}
+    }
+
+    function triggerAudio() {
+      if (audioReady) return;
+      const playSong = () => {
+        try { audio.currentTime = START_AT; } catch (_) {}
+        audio.play().then(() => {
+          audioReady = true;
+        }).catch(() => {
+          startFallbackMelody();
+        });
+      };
+      if (audio.readyState >= 1) playSong();
+      else {
+        audio.addEventListener("loadedmetadata", playSong, { once: true });
+        audio.addEventListener("error", startFallbackMelody, { once: true });
+        setTimeout(() => { if (!audioReady) startFallbackMelody(); }, 1500);
+      }
+    }
+
+    document.addEventListener("pointerdown", triggerAudio, { once: true });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audioReady && audio.duration && audio.currentTime < START_AT - 1) {
+        audio.currentTime = START_AT;
+      }
+    });
+
+    // الباسورد
+    const inputs = [...document.querySelectorAll("#pins input")];
+    inputs.forEach((inp, idx) => {
+      inp.addEventListener("input", () => {
+        inp.value = inp.value.replace(/\D/g, "").slice(0, 1);
+        if (inp.value && inputs[idx + 1]) inputs[idx + 1].focus();
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !inp.value && inputs[idx - 1]) inputs[idx - 1].focus();
+      });
+    });
+
+    const modal = document.getElementById("modal");
+    const err = document.getElementById("err");
+    document.getElementById("unlockBtn").addEventListener("click", (e) => {
+      triggerAudio();
+      const code = inputs.map(x => x.value).join("");
+      if (code === "0909") {
+        err.textContent = "";
+        modal.classList.add("show");
+        spawnHearts(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
+      } else {
+        err.textContent = "الباسورد غلط ياقلبي، جربي 0909 ❤️";
+      }
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.remove("show");
+    });
+
+    // الأمنيات
+    const wishReply = document.getElementById("wishReply");
+    document.querySelectorAll(".wish-item").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        triggerAudio();
+        btn.classList.toggle("active");
+        const icon = btn.querySelector("span:last-child");
+        icon.textContent = btn.classList.contains("active") ? "❤️" : "🤍";
+        const count = document.querySelectorAll(".wish-item.active").length;
+        wishReply.textContent = count > 0
+          ? `يا رب نحقق الـ ${count} أمنيات دول سوا في 2027 ياروفا 🤲❤️`
+          : "";
+        if (btn.classList.contains("active")) {
+          spawnHearts(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
+        }
+      });
+    });
+
+    // العد التنازلي لـ 2027
+    function updateTimer() {
+      const target = new Date(2027, 0, 1, 0, 0, 0);
+      const diff = Math.max(0, target - new Date());
+      const pad = n => String(Math.floor(n)).padStart(2, "0");
+      document.getElementById("d").textContent = pad(diff / 86400000);
+      document.getElementById("h").textContent = pad((diff / 3600000) % 24);
+      document.getElementById("m").textContent = pad((diff / 60000) % 60);
+      document.getElementById("s").textContent = pad((diff / 1000) % 60);
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // الثلوج
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      flakes = Array.from({ length: 60 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 1,
+        v: Math.random() * 1.1 + 0.4
+      }));
+    }
+    resize();
+    addEventListener("resize", resize);
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.v;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
